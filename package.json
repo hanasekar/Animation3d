@@ -1,0 +1,10 @@
+{
+  "name": "rig-animate-studio",
+  "version": "1.0.0",
+  "description": "Lightweight GLB rigging and animation tool",
+  "main": "main.js",
+  "scripts": { "start": "electron .", "dist": "electron-builder --win --x64" },
+  "dependencies": { "three": "0.170.0" },
+  "devDependencies": { "electron": "33.2.1", "electron-builder": "25.1.8" },
+  "build": { "appId": "local.rig-animate-studio", "productName": "Rig and Animate Studio", "files": ["main.js", "preload.js", "src/**", "package.json"], "win": { "target": "portable" } }
+}
