@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rig &amp; Animate Studio</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="icons.css">
+<script type="importmap">{"imports":{"three":"../node_modules/three/build/three.module.js","three/addons/":"../node_modules/three/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <strong>Rig &amp; Animate Studio</strong>
+  <button id="newproj">New</button><button id="open" title="Ctrl+O">Open</button><button id="save" title="Ctrl+S">Save</button><button id="saveas">Save as</button>
+  <select id="recent" aria-label="Recent projects"></select>
+  <button id="undo" title="Ctrl+Z">Undo</button><button id="redo" title="Ctrl+Y">Redo</button>
+  <nav><button data-ws="rig">Rigging</button><button data-ws="anim">Animation</button></nav>
+  <label class="btn" data-icon="import" title="Import a .glb or self-contained .gltf">Import<input id="file" type="file" accept=".glb,.gltf" hidden></label>
+  <button id="export" data-icon="export" title="Export model and clips as GLB" >Export GLB</button>
+  <button id="theme" data-icon="theme" title="Switch between dark and light" >Theme</button>
+  <button id="layout" title="Restore default panel sizes">Reset layout</button>
+</header>
+<div id="tools">
+  <button id="rotate" data-icon="rotate" title="Rotate the selected bone (E)" class="on">Rotate</button>
+  <button id="move" data-icon="move" title="Move the selected bone (W)" >Move</button>
+  <button id="space" data-icon="space" title="Switch local or world axes">Space: local</button>
+  <span data-for="rig">
+    <button id="add" data-icon="add" title="Add a root, or a child of the selected bone" disabled>Add bone</button>
+    <button id="remove" data-icon="remove" title="Delete a bone you added (Del)" disabled>Delete</button>
+    <button id="mirror" data-icon="mirror" class="on" title="Mirror new bones left and right">Mirror: on</button>
+    <input id="rename" placeholder="Rename added bone" disabled>
+  </span>
+  <span data-for="anim">
+    <button id="key" data-icon="key" title="Key the selected bone at this frame (K)" >Insert key</button>
+    <button id="unkey" data-icon="unkey" title="Delete the selected bone's key at this frame" >Delete key</button>
+  </span>
+</div>
+<aside id="left">
+  <span class="grip" data-size="--left" title="Drag to resize"></span>
+  <input id="search" type="search" placeholder="Find a bone">
+  <div id="tree"><p>Import a character to see its hierarchy.</p></div>
+</aside>
+<main>
+  <div id="view"></div>
+  <div id="overlay">
+    <button id="ortho" title="Orthographic view">Ortho</button><select id="quality" aria-label="Render quality"><option value="1.5">High</option><option value="0.75">Low</option></select>
+    <button id="front" title="Front view">Front</button><button id="side" title="Side view">Side</button><button id="top" title="Top view">Top</button>
+    <button id="frame" data-icon="frame" title="Frame the model (F)" aria-label="Frame the model"></button>
+    <button id="wire" data-icon="wire" title="Wireframe" aria-label="Wireframe"></button>
+    <button id="bones" data-icon="bones" class="on" title="Show or hide skeleton" aria-label="Skeleton"></button>
+  </div>
+</main>
+<aside id="props">
+  <span class="grip" data-size="--right" title="Drag to resize"></span>
+  <h2 id="name">No bone selected</h2>
+  <div id="fields"></div>
+  <button id="reset" disabled>Reset bone</button>
+</aside>
+<footer>
+  <span class="grip" data-size="--tl" title="Drag to resize the timeline"></span>
+  <div>
+    <select id="clip"></select><input id="clipname" aria-label="Clip name">
+    <button id="new">New clip</button><button id="dup">Duplicate</button><button id="drop">Delete clip</button>
+    <label>Frames <input id="length" type="number" min="1"></label>
+    <label>FPS <input id="fps" type="number" min="1" value="30"></label>
+  </div>
+  <div>
+    <button id="prev" data-icon="prev">Previous</button><button id="play" data-icon="play">Play</button><button id="next" data-icon="next">Next</button><button id="stop" data-icon="stop">Stop</button>
+    <label><input id="loop" type="checkbox" checked> Loop</label>
+        <span id="frameno"></span>
+  </div>
+  <input id="scrub" type="range" min="0" value="0" aria-label="Playhead">
+  <div id="keys"></div>
+</footer>
+<div id="status" role="status">Import a GLB to begin.</div>
+<script type="module" src="ui.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
